@@ -1,5 +1,5 @@
 def printbin(b_data):
-	print(convert_to_hex(b_data))
+	print(convert_to_bin(b_data))
 
 def convert_to_bin(b_data):
     """

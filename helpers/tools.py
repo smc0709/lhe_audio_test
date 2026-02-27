@@ -2,7 +2,7 @@ import math
 import wave
 import struct
 
-def get_sine_value(freq=440, t=0, phi=0):
+def get_sine_value(freq: float = 440, t: float = 0, phi: float = 0) -> float:
     """
     Calculates the value of a sine wave at a specific point in time.
     
@@ -14,7 +14,7 @@ def get_sine_value(freq=440, t=0, phi=0):
     # Formula: y(t) = sin(2 * pi * f * t + phi)
     return math.sin(2 * math.pi * freq * t + phi)
 
-def gen_wav_data_for_tone(tone_freq=440, tone_phi=0, tone_amplitude=1.0, wav_nchannels=2, wav_sampwidth=2, wav_framerate=44100, wav_nframes=10, wav_duration_override=0):
+def gen_wav_data_for_tone(tone_freq=440, tone_phi=0, tone_amplitude=1.0, wav_nchannels=2, wav_sampwidth=2, wav_framerate=44100, wav_nframes=10, wav_duration_override=0) -> list[int]:
     """
     Generates raw PCM audio data for a sine tone.
     
@@ -68,7 +68,7 @@ def gen_wav_data_for_tone(tone_freq=440, tone_phi=0, tone_amplitude=1.0, wav_nch
 
     return data
 
-def save_wav_file(data, nchannels, sampwidth, framerate, filename=None):
+def save_wav_file(data: list[int], nchannels: int, sampwidth: int, framerate: int, filename: str | None = None) -> str:
     """
     Saves a list of PCM samples into a .wav file using the standard wave library.
     If no filename is provided, it asks for one via console.
@@ -137,7 +137,8 @@ if __name__ == '__main__':
     # Print 10 samples for each channel
     print("\nFirst 10 samples per channel:")
     for ch in range(CHANNELS):
-        channel_samples = pcm_data[ch::CHANNELS][:10]
+        # Slice the data for the current channel
+        channel_samples = [pcm_data[i] for i in range(ch, min(len(pcm_data),CHANNELS*10), CHANNELS)]
         print(f"  Channel {ch}: {channel_samples}")
     
     print(f"\nMax value found: {max(pcm_data)}")
