@@ -360,14 +360,6 @@ def lhe_to_wav(input_filename='lhe_audio.lhe', output_filename='restored_output.
 #####   MAIN   #####
 
 if __name__ == '__main__':
-	#(
-		#  _      _    _ ______                   _ _       
-		# | |    | |  | |  ____|                 | (_)      
-		# | |    | |__| | |__      __ _ _   _  __| |_  ___  
-		# | |    |  __  |  __|    / _` | | | |/ _` | |/ _ \ 
-		# | |____| |  | | |____  | (_| | |_| | (_| | | (_) |
-		# |______|_|  |_|______|  \__,_|\__,_|\__,_|_|\___/ 
-	#)
 	print("\n"\
 		"  _      _    _ ______                   _ _       \n"\
 		" | |    | |  | |  ____|                 | (_)      \n"\
@@ -384,7 +376,7 @@ if __name__ == '__main__':
 	# ===============================================
 	input_mp3 = 'file_example_MP3_700KB.mp3'
 	output_wav = 'step1_output.wav'
-	# # Ensure 'file_example_MP3_700KB.mp3' exists or change the name here.
+	# Ensure 'file_example_MP3_700KB.mp3' exists or change the name here.
 	# gen_wav_from_mp3(input_filename=input_mp3, output_filename=output_wav)
 	# print("-" * 50)
 
